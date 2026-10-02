@@ -6,12 +6,23 @@ import markdown
 from flask import Flask, render_template, abort
 from datetime import datetime
 
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# 1. Set BASE_DIR directly to the api/ directory
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+if BASE_DIR not in sys.path:
+    sys.path.append(BASE_DIR)
 
-from api.data.projects import projects
+# 2. Import directly from data.projects
+from data.projects import projects
 
-app = Flask(__name__)
-POSTS_DIR = os.path.join(app.root_path, 'writeups')
+# 3. Explicitly pass base paths to Flask
+app = Flask(
+    __name__,
+    template_folder=os.path.join(BASE_DIR, 'templates'),
+    static_folder=os.path.join(BASE_DIR, 'static')
+)
+
+POSTS_DIR = os.path.join(BASE_DIR, 'writeups')
+
 MARKDOWN_EXTENSIONS = [
     'fenced_code',
     'codehilite',
