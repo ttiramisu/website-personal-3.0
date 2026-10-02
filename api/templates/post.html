@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ post.title }} — Jin Zijie
+{% endblock %}
+
+{% block description %}{{ post.description }}{% endblock %}
+
+{% block content %}
+
+<article>
+  <header class="mx-auto max-w-4xl
+               px-6 pt-20
+               lg:px-8 lg:pt-28">
+    <a href="{{ url_for('writeups') }}" class="group inline-flex items-center gap-2
+                   text-sm text-neutral-500
+                   transition hover:text-neutral-950">
+
+      <span class="transition-transform
+                       group-hover:-translate-x-1">
+        ←
+      </span>
+      All writeups
+    </a>
+
+    <div class="mt-12 flex flex-wrap items-center gap-3">
+
+      {% if post.get('category') %}
+
+      <span class="rounded-full
+                       bg-neutral-100
+                       px-3 py-1
+                       text-xs font-medium
+                       text-neutral-600">
+        {{ post.get('category') }}
+      </span>
+
+      {% endif %}
+
+      <span class="text-xs text-neutral-400">
+        CTF
+      </span>
+
+      {% if post.get('date') %}
+
+      <span class="text-xs text-neutral-400">
+        {{ post.get('date') }}
+      </span>
+
+      {% endif %}
+
+    </div>
+
+    <h1 class="mt-6 text-5xl font-semibold
+                   tracking-[-0.04em]
+                   text-neutral-950
+                   sm:text-6xl">
+      {{ post.title }}
+    </h1>
+
+    {% if post.get('tags') %}
+
+    <div class="mt-6 flex flex-wrap gap-2">
+
+      {% for tag in post.get('tags', []) %}
+
+      <span class="rounded-full
+                       border border-neutral-200
+                       px-3 py-1
+                       text-xs text-neutral-500">
+        #{{ tag }}
+      </span>
+
+      {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+    {% if post.challenge_details %}
+    <div class="mt-8 grid gap-4 border-y border-neutral-200 py-6 text-sm sm:grid-cols-2 lg:grid-cols-4">
+      {% for label, key in [
+      ('Competition', 'competition'),
+      ('Challenge', 'challenge'),
+      ('Difficulty', 'difficulty'),
+      ('Author', 'author')
+      ] %}
+      {% if post.challenge_details.get(key) %}
+      <div>
+        <p class="text-xs font-medium uppercase tracking-wider text-neutral-400">
+          {{ label }}
+        </p>
+        <p class="mt-1 text-neutral-700">
+          {{ post.challenge_details.get(key) }}
+        </p>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+
+  </header>
+
+  <div class="mx-auto max-w-4xl
+               px-6
+               lg:px-8">
+    <div class="mt-12 border-t
+                   border-neutral-200"></div>
+  </div>
+
+  <div class="mx-auto max-w-3xl
+               px-6 py-16
+               lg:px-8 lg:py-20">
+
+    <div class="markdown-content max-w-none">
+
+      {{ content | safe }}
+
+    </div>
+
+  </div>
+
+  <div class="mx-auto max-w-3xl
+               border-t border-neutral-200
+               px-6 py-12
+               lg:px-8">
+
+    <a href="{{ url_for('writeups') }}" class="group inline-flex items-center gap-2
+                   text-sm font-medium
+                   text-neutral-950">
+
+      <span class="transition-transform
+                       group-hover:-translate-x-1">
+        ←
+      </span>
+
+      Back to all writeups
+
+    </a>
+
+  </div>
+
+</article>
+
+{% endblock %}

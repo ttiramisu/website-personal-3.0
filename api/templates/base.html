@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>{% block title %}Jin Zijie{% endblock %}</title>
+
+  <meta name="description" content="{% block description %}Jin Zijie's personal portfolio.{% endblock %}">
+  <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename='images/pfp.jpg') }}">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.css') }}">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    section[id] {
+      scroll-margin-top: 5rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    #mobile-menu {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-0.5rem);
+      transition: max-height 250ms ease, opacity 200ms ease, transform 250ms ease;
+    }
+
+    #mobile-menu.is-open {
+      max-height: 30rem;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #mobile-menu a {
+      opacity: 0;
+      transform: translateX(-0.75rem);
+      transition: opacity 200ms ease, transform 200ms ease, background-color 200ms ease;
+    }
+
+    #mobile-menu.is-open a {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    #mobile-menu.is-open a:nth-child(1) {
+      transition-delay: 40ms;
+    }
+
+    #mobile-menu.is-open a:nth-child(2) {
+      transition-delay: 80ms;
+    }
+
+    #mobile-menu.is-open a:nth-child(3) {
+      transition-delay: 120ms;
+    }
+
+    #mobile-menu.is-open a:nth-child(4) {
+      transition-delay: 160ms;
+    }
+
+    #mobile-menu.is-open a:nth-child(5) {
+      transition-delay: 200ms;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      #mobile-menu,
+      #mobile-menu a {
+        transition: none;
+      }
+    }
+
+    .markdown-content {
+      color: #525252;
+      font-size: 1.0625rem;
+      line-height: 1.85;
+    }
+
+    .markdown-content>*+* {
+      margin-top: 1.5rem;
+    }
+
+    .markdown-content h1,
+    .markdown-content h2,
+    .markdown-content h3,
+    .markdown-content h4 {
+      color: #171717;
+      font-weight: 650;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin-top: 3rem;
+    }
+
+    .markdown-content h1 {
+      font-size: 2.25rem;
+    }
+
+    .markdown-content h2 {
+      font-size: 1.75rem;
+    }
+
+    .markdown-content h3 {
+      font-size: 1.35rem;
+    }
+
+    .markdown-content h4 {
+      font-size: 1.125rem;
+    }
+
+    .markdown-content h1+*,
+    .markdown-content h2+*,
+    .markdown-content h3+*,
+    .markdown-content h4+* {
+      margin-top: 1rem;
+    }
+
+    .markdown-content a {
+      color: #171717;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .markdown-content em {
+      color: #262626;
+    }
+
+    .markdown-content strong {
+      color: #171717;
+      font-weight: 650;
+    }
+
+    .markdown-content ul,
+    .markdown-content ol {
+      padding-left: 1.5rem;
+    }
+
+    .markdown-content ul {
+      list-style: disc;
+    }
+
+    .markdown-content ol {
+      list-style: decimal;
+    }
+
+    .markdown-content li+li {
+      margin-top: 0.5rem;
+    }
+
+    .markdown-content blockquote {
+      border-left: 3px solid #d4d4d4;
+      color: #737373;
+      font-style: italic;
+      padding-left: 1.25rem;
+    }
+
+    .markdown-content :not(pre)>code {
+      background: #f5f5f5;
+      border-radius: 0.375rem;
+      color: #262626;
+      font-size: 0.9em;
+      padding: 0.2em 0.4em;
+    }
+
+    .markdown-content pre {
+      background: #171717;
+      border: 1px solid #262626;
+      border-radius: 0.75rem;
+      color: #f5f5f5;
+      overflow-x: auto;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .markdown-content pre code {
+      background: transparent;
+      color: inherit;
+      font-size: 0.9rem;
+      padding: 0;
+    }
+
+    .markdown-content table {
+      border-collapse: collapse;
+      display: block;
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    .markdown-content th,
+    .markdown-content td {
+      border: 1px solid #e5e5e5;
+      padding: 0.75rem 1rem;
+      text-align: left;
+    }
+
+    .markdown-content th {
+      background: #fafafa;
+      color: #171717;
+      font-weight: 600;
+    }
+
+    .markdown-content img {
+      border: 1px solid #e5e5e5;
+      border-radius: 0.75rem;
+      max-width: 100%;
+    }
+  </style>
+
+  {% block head %}{% endblock %}
+</head>
+
+<body class="bg-white text-neutral-900 antialiased">
+
+  <header class="sticky top-0 z-50 border-b border-neutral-200/80 bg-white/90 backdrop-blur-md">
+
+    <nav class="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-8">
+      <a href="{{ url_for('index') }}" class="text-lg font-semibold tracking-tight">
+        Jin Zijie
+      </a>
+      <div class="hidden items-center gap-8 md:flex">
+
+        <a href="{{ url_for('index') }}#about" class="text-sm transition-colors
+                    {% if request.endpoint == 'about' %}
+                        text-neutral-950
+                    {% else %}
+                        text-neutral-500 hover:text-neutral-950
+                    {% endif %}">
+          About
+        </a>
+
+        <a href="{{ url_for('index') }}#projects" class="text-sm transition-colors
+                    {% if request.endpoint == 'projects' %}
+                        text-neutral-950
+                    {% else %}
+                        text-neutral-500 hover:text-neutral-950
+                    {% endif %}">
+          Projects
+        </a>
+
+        <a href="{{ url_for('index') }}#writeups" class="text-sm transition-colors
+                    {% if request.endpoint == 'writeups' or request.endpoint == 'post' %}
+                        text-neutral-950
+                    {% else %}
+                        text-neutral-500 hover:text-neutral-950
+                    {% endif %}">
+          Writeups
+        </a>
+
+        <a href="{{ url_for('index') }}#resume" class="text-sm transition-colors
+                    {% if request.endpoint == 'resume' %}
+                        text-neutral-950
+                    {% else %}
+                        text-neutral-500 hover:text-neutral-950
+                    {% endif %}">
+          Resume
+        </a>
+
+      </div>
+      <button id="mobile-menu-button" type="button" aria-label="Open menu" aria-expanded="false" class="rounded-lg p-2 text-neutral-700
+                       transition hover:bg-neutral-100
+                       md:hidden">
+        <svg id="menu-open-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor" class="h-6 w-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+        <svg id="menu-close-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+          stroke="currentColor" class="hidden h-6 w-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+
+      </button>
+
+    </nav>
+    <div id="mobile-menu" class="border-t border-neutral-200 bg-white md:hidden" aria-hidden="true">
+
+      <div class="mx-auto max-w-7xl px-6 py-5">
+
+        <div class="flex flex-col">
+
+          <a href="{{ url_for('index') }}#about" class="border-b border-neutral-100 py-4 text-sm">
+            About
+          </a>
+
+          <a href="{{ url_for('index') }}#projects" class="border-b border-neutral-100 py-4 text-sm">
+            Projects
+          </a>
+
+          <a href="{{ url_for('index') }}#writeups" class="border-b border-neutral-100 py-4 text-sm">
+            Writeups
+          </a>
+
+          <a href="{{ url_for('index') }}#resume" class="border-b border-neutral-100 py-4 text-sm">
+            Resume
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+  <main>
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <footer class="border-t border-neutral-200">
+    <div
+      class="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-8 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+      <p>© {{ current_year }} Jin Zijie</p>
+      <p>Made with love using Flask and Tailwind CSS.</p>
+    </div>
+  </footer>
+  <script>
+
+    const menuButton =
+      document.getElementById("mobile-menu-button");
+
+    const mobileMenu =
+      document.getElementById("mobile-menu");
+
+    const openIcon =
+      document.getElementById("menu-open-icon");
+
+    const closeIcon =
+      document.getElementById("menu-close-icon");
+
+    menuButton.addEventListener("click", () => {
+
+      const isOpen =
+        menuButton.getAttribute("aria-expanded") === "true";
+
+      menuButton.setAttribute(
+        "aria-expanded",
+        String(!isOpen)
+      );
+
+      mobileMenu.classList.toggle("is-open", !isOpen);
+      mobileMenu.setAttribute("aria-hidden", String(isOpen));
+      openIcon.classList.toggle("hidden", !isOpen);
+      closeIcon.classList.toggle("hidden", isOpen);
+
+    });
+
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menuButton.setAttribute("aria-expanded", "false");
+        mobileMenu.classList.remove("is-open");
+        mobileMenu.setAttribute("aria-hidden", "true");
+        openIcon.classList.remove("hidden");
+        closeIcon.classList.add("hidden");
+      });
+    });
+
+  </script>
+
+  {% block scripts %}
+  {% endblock %}
+
+</body>
+
+</html>

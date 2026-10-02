@@ -1,0 +1,35 @@
+<section id="projects" class="border-b border-neutral-200">
+  <div class="mx-auto max-w-7xl px-6 py-24 lg:px-8 lg:py-32">
+    <div class="flex flex-col gap-6
+                   sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="text-3xl font-semibold
+                           tracking-tight text-neutral-950
+                           sm:text-4xl">
+          Selected projects
+        </h2>
+        <p class="mt-4 max-w-xl text-sm leading-6
+                           text-neutral-500">
+          A selection of things I've built, designed
+          and experimented with.
+        </p>
+      </div>
+      <a href="{{ url_for('projects_page') }}" class="group inline-flex items-center gap-2
+                       text-sm font-medium text-neutral-900">
+        View all projects
+        <span class="transition-transform
+                           group-hover:translate-x-1">
+          →
+        </span>
+      </a>
+    </div>
+    <div class="mt-12 grid gap-px overflow-hidden
+                   rounded-2xl border border-neutral-200
+                   bg-neutral-200
+                   md:grid-cols-2">
+      {% for project in projects %}
+      {% include "components/project-card.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ project.name }} — Jin Zijie
+{% endblock %}
+
+{% block description %}
+{{ project.description }}
+{% endblock %}
+
+{% block content %}
+
+<section>
+
+  <div class="mx-auto max-w-5xl px-6 py-24 lg:px-8 lg:py-32">
+    <a href="{{ url_for('projects_page') }}" class="group inline-flex items-center gap-2
+                   text-sm text-neutral-500
+                   transition hover:text-neutral-950">
+      <span class="transition-transform
+                       group-hover:-translate-x-1">
+        ←
+      </span>
+      All projects
+    </a>
+    <div class="mt-16 max-w-5xl">
+
+      <div class="flex flex-wrap items-center gap-3">
+
+        {% if project.tags %}
+
+        {% for tag in project.tags %}
+
+        <span class="rounded-full bg-neutral-100
+                               px-3 py-1 text-xs
+                               font-medium text-neutral-600">
+          {{ tag }}
+        </span>
+
+        {% endfor %}
+
+        {% endif %}
+
+      </div>
+
+      <h1 class="mt-5 text-5xl font-bold
+                       tracking-[-0.04em]
+                       text-neutral-950
+                       sm:text-7xl lg:text-8xl">
+        {{ project.name }}
+      </h1>
+
+      <p class="mt-8 max-w-3xl text-xl
+                       leading-9 text-neutral-500 sm:text-2xl">
+        {{ project.description }}
+      </p>
+
+    </div>
+    <div class="my-16 border-t border-neutral-200"></div>
+    <div class="grid gap-12
+                   lg:grid-cols-[0.7fr_1.3fr]">
+      <aside>
+
+        <div>
+
+          <p class="text-xs font-medium
+                               uppercase tracking-wider
+                               text-neutral-400">
+            Project
+          </p>
+
+          <p class="mt-2 text-sm
+                               text-neutral-900">
+            {{ project.name }}
+          </p>
+
+        </div>
+
+        {% if project.year %}
+
+        <div class="mt-8">
+
+          <p class="text-xs font-medium
+                               uppercase tracking-wider
+                               text-neutral-400">
+            Year
+          </p>
+
+          <p class="mt-2 text-sm
+                               text-neutral-900">
+            {{ project.year }}
+          </p>
+
+        </div>
+
+        {% endif %}
+
+        {% if project.github %}
+
+        <div class="mt-8">
+
+          <a href="{{ project.github }}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium
+                               text-neutral-950
+                               underline
+                               underline-offset-4
+                               hover:text-neutral-500">
+            View source →
+          </a>
+
+        </div>
+
+        {% endif %}
+
+        {% if project.live %}
+
+        <div class="mt-4">
+
+          <a href="{{ project.live }}" target="_blank" rel="noopener noreferrer" class="text-sm font-medium
+                               text-neutral-950
+                               underline
+                               underline-offset-4
+                               hover:text-neutral-500">
+            Visit project →
+          </a>
+
+        </div>
+
+        {% endif %}
+
+      </aside>
+      <article class="markdown-content max-w-none">
+
+        {{ project.content | safe }}
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+{% endblock %}

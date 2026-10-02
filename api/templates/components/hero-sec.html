@@ -1,0 +1,71 @@
+<section class="border-b border-neutral-200">
+
+  <div class="mx-auto grid max-w-7xl items-center gap-16
+               px-6 py-20
+               sm:py-28
+               lg:grid-cols-[1.15fr_0.85fr]
+               lg:px-8
+               lg:py-36">
+    <div>
+
+      <p class="mb-6 text-sm font-medium tracking-wide
+                       text-neutral-500">
+        Hi, I'm Jin Zijie — a builder and designer.
+      </p>
+
+      <h1 class="max-w-4xl text-5xl font-semibold
+                       tracking-[-0.045em] text-neutral-950
+                       sm:text-6xl
+                       lg:text-7xl
+                       xl:text-8xl">
+        I build useful things
+        <span class="text-neutral-400">
+          with software and hardware.
+        </span>
+      </h1>
+
+      <p class="mt-8 max-w-2xl text-lg leading-8
+                       text-neutral-500 sm:text-xl">
+        I'm a computing student interested in software,
+        hardware, design and practical problem-solving.
+        I enjoy turning ideas into useful digital experiences,
+        from web applications to embedded systems and PCB design.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4">
+
+        <a href="#projects" class="rounded-full bg-neutral-950
+                           px-6 py-3
+                           text-sm font-medium text-white
+                           transition duration-200
+                           hover:bg-neutral-800">
+          View my work
+        </a>
+
+        <a href="#about" class="rounded-full border border-neutral-300
+                           px-6 py-3
+                           text-sm font-medium text-neutral-900
+                           transition duration-200
+                           hover:bg-neutral-50">
+          About me
+        </a>
+
+      </div>
+
+    </div>
+    <div class="flex justify-center lg:justify-end">
+
+      <div class="relative aspect-[4/5] w-full max-w-md
+                       overflow-hidden rounded-3xl
+                       bg-neutral-100">
+        <img src="{{ url_for('static', filename='images/me.jpg') }}" alt="Portrait of Jin Zijie"
+          class="h-full w-full object-cover">
+        <div class="pointer-events-none absolute inset-0
+                           ring-1 ring-inset ring-black/5"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}
+CTF Writeups — Jin Zijie
+{% endblock %}
+
+{% block description %}
+A collection of CTF writeups, solutions and cybersecurity notes.
+{% endblock %}
+
+{% block content %}
+
+<section>
+  <div class="mx-auto max-w-7xl px-6
+               py-24 lg:px-8 lg:py-32">
+    <a href="{{ url_for('index') }}" class="group inline-flex items-center gap-2
+                   text-sm text-neutral-500
+                   transition hover:text-neutral-950 mb-5">
+      <span class="transition-transform
+                       group-hover:-translate-x-1">
+        ←
+      </span>
+      Back to main page
+    </a>
+    <div class="max-w-3xl">
+      <p class="text-sm font-medium text-neutral-400">
+        CTF Writeups
+      </p>
+
+      <h1 class="mt-4 text-5xl font-semibold
+                       tracking-[-0.04em]
+                       text-neutral-950
+                       sm:text-6xl">
+        Things I've solved.
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg
+                       leading-8 text-neutral-500">
+        Notes, solutions and things I've learned
+        while solving cybersecurity challenges.
+      </p>
+    </div>
+    <div class="mt-20 divide-y divide-neutral-200
+                   border-y border-neutral-200">
+      {% for writeup in posts %}
+      {% include "/components/writeups-card.html" %}
+      {% else %}
+      <div class="py-16 text-center">
+        <p class="text-sm text-neutral-500">
+          No writeups yet.
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
