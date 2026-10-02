@@ -1,11 +1,14 @@
 import os
+import sys
 import re
 import frontmatter
 import markdown
 from flask import Flask, render_template, abort
 from datetime import datetime
 
-from data.projects import projects
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from api.data.projects import projects
 
 app = Flask(__name__)
 POSTS_DIR = os.path.join(app.root_path, 'writeups')
