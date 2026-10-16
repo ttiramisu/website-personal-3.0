@@ -122,4 +122,7 @@ $ unzip 4/snapshot/s4.zip -d /home/tmp
 ```
 
 After unzipping, we will realise the `s3.zip` contains no useful information.
-Opening the `tmp` file, we will find the different pieces of the flag in the different folders. Piecing them together we will get the flag: `sctf{y0u_d3c1d3_t0_c4ll_m3_aft3r_4ll_th4t}`
+Opening the `tmp` file, we will find the different pieces of the flag in the different folders. Piecing them together we will get the flag: 
+```
+sctf{y0u_d3c1d3_t0_c4ll_m3_aft3r_4ll_th4t}
+```

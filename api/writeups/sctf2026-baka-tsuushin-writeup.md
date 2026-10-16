@@ -79,4 +79,6 @@ Scrolling through the output we find the flag
 ```
 
 This gives us the flag for this challenge
-`sctf{0n1y_4n_idi0t_1s_th1s_uns3cur3}`
+```
+sctf{0n1y_4n_idi0t_1s_th1s_uns3cur3}
+```

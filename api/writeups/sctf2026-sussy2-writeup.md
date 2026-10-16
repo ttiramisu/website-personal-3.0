@@ -79,5 +79,7 @@ Since nothing except the first word in the flag made sense, we know that the cip
 A quick Google search showed that ROT13 with number shifts is ROT18, where the letters undergo ROT13 and the numbers undergo ROT5
 
 Trying ROT18 on the flag gives this:
-`sctf{If_7h3r3_w4s_4n_3ndp0in7!!!}`
+```
+sctf{If_7h3r3_w4s_4n_3ndp0in7!!!}
+```
 which is the correct flag for this challenge.
